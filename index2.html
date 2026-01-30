@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bienvenido a Mis Proyectos Elegantes</title>
+
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #f7e6eb, #ffeef4);
+    color: #5a2d3f;
+    overflow: hidden;
+}
+
+/* Fondo animado */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left, rgba(255,180,210,0.15), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(255,200,220,0.12), transparent 45%);
+    animation: fondo 12s ease-in-out infinite alternate;
+}
+
+@keyframes fondo {
+    from { transform: scale(1); }
+    to   { transform: scale(1.05); }
+}
+
+/* Contenido */
+.lobby-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.lobby-container h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px rgba(180,90,120,0.2); }
+    to   { text-shadow: 0 0 15px rgba(180,90,120,0.4); }
+}
+
+.lobby-container p {
+    font-size: 1.2em;
+    font-style: italic;
+    margin-bottom: 40px;
+    animation: floatText 4s ease-in-out infinite;
+}
+
+@keyframes floatText {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Botón ingresar */
+.btn-start {
+    padding: 15px 35px;
+    background: #5a2d3f;
+    color: #fff;
+    font-size: 1.2em;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-start:hover {
+    background: #81465c;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(90,45,63,0.3);
+}
+
+/* Decoración */
+.decor {
+    position: absolute;
+    top: 10%;
+    left: 5%;
+    font-size: 5em;
+    color: rgba(255,150,200,0.15);
+    animation: floatDecor 6s ease-in-out infinite;
+}
+
+@keyframes floatDecor {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* Botón música */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background: #fff;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    transition: 0.3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Ondas */
+.wave { opacity: 0; }
+
+.music-on .wave {
+    opacity: 1;
+    animation: wavePulse 1.6s ease-in-out infinite;
+}
+
+.music-on .wave2 { animation-delay: .2s; }
+
+@keyframes wavePulse {
+    0% { opacity: .2; }
+    50% { opacity: 1; }
+    100% { opacity: .2; }
+}
+
+/* Línea mute */
+.mute-line { opacity: 1; }
+.music-on .mute-line { opacity: 0; }
+
+@media (max-width:600px) {
+    .lobby-container h1 { font-size: 2.2em; }
+    .lobby-container p { font-size: 1em; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decor">✨</div>
+
+<div class="lobby-container">
+    <h1>Bienvenido a Mis Proyectos Elegantes</h1>
+    <p>Explora creaciones con estilo, pasión y delicadeza</p>
+    <a href="index.html" class="btn-start">Ingresar</a>
+</div>
+
+<!-- Botón música -->
+<button class="music-btn" id="musicBtn">
+<svg width="26" height="26" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 24H22L36 12V52L22 40H10Z" fill="#5a2d3f"/>
+    <path class="wave wave1" d="M42 22C46 26 46 38 42 42"
+          stroke="#5a2d3f" stroke-width="4" stroke-linecap="round"/>
+    <path class="wave wave2" d="M48 16C55 23 55 41 48 48"
+          stroke="#5a2d3f" stroke-width="4" stroke-linecap="round"/>
+    <line class="mute-line" x1="14" y1="14" x2="50" y2="50"
+          stroke="#5a2d3f" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</button>
+
+<!-- YouTube oculto -->
+<div style="display:none">
+<iframe id="ytPlayer"
+    src="https://www.youtube.com/embed/l09XsYpgT8wUsVxJ?autoplay=0&loop=1&playlist=l09XsYpgT8wUsVxJ"
+    allow="autoplay">
+</iframe>
+</div>
+
+<script>
+const btn = document.getElementById("musicBtn");
+const player = document.getElementById("ytPlayer");
+let musicOn = localStorage.getItem("musicOn") === "true";
+
+if (musicOn) {
+    player.src = player.src.replace("autoplay=0", "autoplay=1");
+    btn.classList.add("music-on");
+}
+
+btn.addEventListener("click", () => {
+    musicOn = !musicOn;
+    btn.classList.toggle("music-on", musicOn);
+    player.src = player.src.replace(
+        musicOn ? "autoplay=0" : "autoplay=1",
+        musicOn ? "autoplay=1" : "autoplay=0"
+    );
+    localStorage.setItem("musicOn", musicOn);
+});
+</script>
+
+</body>
+</html>
